@@ -1,0 +1,33 @@
+<!-- home.html EXTENDS base.html -->
+
+    <h2>Welcome to Recipesite</h2>
+    <p>Discover and share your recipes. </p>
+
+    <a href ="/add/">Add New Recipe </a>
+
+    <hr>
+
+    <h2>ALL Recipes</h2>
+
+    {% for recipe in recipes %}
+    <div style ="border : 1px solid gray ; pading:10px; margin:10px;">
+
+      <h3>{{ recipe.title}}</h3>
+
+      {% if recipe.image %}
+      <img src ="{{ recipe.image.url }}" width="200" style="border-radius: 10px;" >
+      {% endif %}
+
+      <p><b>Description: </b>{{ recipe.description }}</p>
+      <p><b>Ingredients: </b>{{ recipe.ingredients }}</p>
+      <p><b>Cooking_time: </b>{{ recipe.cooking_time }} minutes </p>
+
+      <a href ="{% url 'edit_recipe' recipe.id %}">Edit</a>
+      <a href ="{% url 'delete_recipe' recipe.id %}">Delete</a>
+
+    </div>
+    {% endfor%}
+
+
+
+    

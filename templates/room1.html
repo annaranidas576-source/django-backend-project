@@ -1,0 +1,7 @@
+
+<h2>🍛Indian Recipes</h2>
+
+{% for product in menu %}
+    <p>{{ product|stringformat:"s"|safe }}</p>
+    
+{% endfor %}
